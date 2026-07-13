@@ -402,6 +402,14 @@ constructor(client: LintCliClient, output: File) : Reporter(client, output) {
     val end = location.end
 
     if (start != null && end != null) {
+        if (start.offset > end.offset) {
+            throw AssertionError(
+            "Start offset({start.offset}) is greater than End offset({end.offset}) for {incident}"
+            )
+        }
+    }
+
+    if (start != null && end != null) {
       val fileText = client.getSourceText(file)
       val segment =
         if (fileText.isNotEmpty()) {
